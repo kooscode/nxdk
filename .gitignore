@@ -17,6 +17,9 @@
 *.i
 *.bc
 *.pdb
+*.elf
+*.elf.names
+.nxdk_build
 _*.cpp
 _*.hpp
 _*.h

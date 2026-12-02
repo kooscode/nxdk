@@ -73,4 +73,5 @@ Code Overview
 * `tools/fp20compiler` - Translates register combiner descriptions to Xbox pushbuffer commands.
 * `tools/vp20compiler` - Translates vertex program assembly to Xbox microcode.
 * `tools/extract-xiso` - Generates and extracts ISO images compatible with the Xbox (and XQEMU).
+* `tools/xodk` - Remote debugging on consoles running OXOS, with XODK's VS Code extension or gdb.
 * `samples/` - Sample applications to get started.

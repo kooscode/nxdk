@@ -43,6 +43,11 @@ FP20COMPILER = $(NXDK_DIR)/tools/fp20compiler/fp20compiler
 EXTRACT_XISO = $(NXDK_DIR)/tools/extract-xiso/build/extract-xiso
 TOOLS        = cxbe vp20compiler fp20compiler extract-xiso
 
+# XODK's name for a debug build (tools/xodk/debug.mk)
+ifeq ($(XODK_DEBUG),yes)
+DEBUG = y
+endif
+
 ifeq ($(DEBUG),y)
 NXDK_ASFLAGS += -g -gdwarf-4
 NXDK_CFLAGS += -g -gdwarf-4
@@ -193,5 +198,7 @@ distclean: clean
 	$(VE)$(MAKE) -C $(NXDK_DIR)/tools/vp20compiler distclean $(QUIET)
 	$(VE)$(MAKE) -C $(NXDK_DIR)/tools/cxbe clean $(QUIET)
 	$(VE)bash -c "if [ -d $(OUTPUT_DIR) ]; then rmdir $(OUTPUT_DIR); fi"
+
+include $(NXDK_DIR)/tools/xodk/debug.mk
 
 -include $(DEPS)
