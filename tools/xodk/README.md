@@ -8,7 +8,7 @@ does an XODK title: Launch (F5) and Attach with the program's source, breakpoint
 ## VS Code
 
 1. Install XODK's VS Code extension and open the program's folder (the one with its Makefile).
-2. Start VS Code from a shell where nxdk's tools are on `PATH` (`bin/activate`), so the extension's `make` finds them.
+2. No `bin/activate` needed: nxdk's Makefile puts its own tools on `PATH` (clang and lld must be on VS Code's `PATH`).
 3. Pick the console in **XODK Consoles** (Run and Debug), then **Attach**, or F5 with an `"type": "xodk"` launch
    configuration (`"request": "launch"` builds, sends and starts the program, stopped for gdb).
 

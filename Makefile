@@ -13,6 +13,16 @@ endif
 UNAME_S := $(shell uname -s)
 UNAME_M := $(shell uname -m)
 
+# What bin/activate sets, for a make started without it (an editor's, as XODK's VS Code extension runs it): nxdk's tool
+# wrappers on PATH, and NXDK_DIR, which they read.
+export NXDK_DIR
+ifeq ($(filter $(NXDK_DIR)/bin,$(subst :, ,$(PATH))),)
+export PATH := $(NXDK_DIR)/bin:$(PATH)
+ifeq ($(UNAME_S),Darwin)
+export PATH := /opt/homebrew/opt/llvm/bin:/usr/local/opt/llvm/bin:$(PATH)
+endif
+endif
+
 LD  = nxdk-link
 LIB = nxdk-lib
 AS  = nxdk-as
